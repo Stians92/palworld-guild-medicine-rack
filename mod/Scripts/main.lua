@@ -4,7 +4,7 @@ local Balance = require("balance")
 local Identity = require("identity")
 local Policy = require("runtime_policy")
 
-local MOD = "GuildFeedBox"
+local MOD = "GuildMedicineRack"
 local concreteByActorKey = {}
 local actorByKey = {}
 local boxSnapshotByKey = {}
@@ -439,8 +439,8 @@ local function logBoxDiagnostic(box)
     end
 end
 
-local function boxAcceptsItem(box, itemTypeB)
-    return Policy.boxAcceptsItem(box.filterReadValid, box.filterOff, itemTypeB, Defs)
+local function containerAcceptsItem(box, itemTypeB)
+    return Policy.containerAcceptsItem(box.filterReadValid, box.filterOff, itemTypeB, Defs)
 end
 
 local function groupedPlans(boxes)
@@ -467,7 +467,7 @@ local function groupedPlans(boxes)
         for _, box in ipairs(group.boxes) do
             local eligible = {}
             for itemId in pairs(itemIds) do
-                eligible[itemId] = boxAcceptsItem(box, group.itemTypes[itemId])
+                eligible[itemId] = containerAcceptsItem(box, group.itemTypes[itemId])
             end
             table.insert(plannerBoxes, { key = box.key, counts = box.counts, eligible = eligible })
         end
@@ -698,7 +698,7 @@ end
 local function logReadinessDiagnostics(boxes)
     if readinessDiagnosticSignature == readinessSignature then return end
     readinessDiagnosticSignature = readinessSignature
-    log(string.format("balance ready with %d Feed Boxes; reporting filter snapshot", #boxes))
+    log(string.format("balance ready with %d Medicine Racks; reporting filter snapshot", #boxes))
     for _, box in ipairs(boxes) do
         local itemTypes = {}
         for _, slot in ipairs(box.slots or {}) do
@@ -824,7 +824,7 @@ local function runBalancePass(boxes)
             networkItemCache = nil
             guidLibraryCache = nil
         end
-        logBalanceState("insufficient-boxes", "balance waiting for at least two loaded Feed Boxes")
+        logBalanceState("insufficient-boxes", "balance waiting for at least two loaded Medicine Racks")
         return "insufficient-boxes", planMs, submitMs
     end
     if not hasServerAuthority(boxes) then
@@ -874,7 +874,7 @@ local function runBalancePass(boxes)
         if perfEnabled then submitMs = (os.clock() - submitStarted) * 1000 end
     elseif plannedCount == 0 then
         state = "balanced"
-        logBalanceState("balanced", "balance complete for all loaded guild Feed Boxes")
+        logBalanceState("balanced", "balance complete for all loaded guild Medicine Racks")
     else
         state = "capacity-blocked"
         logBalanceState("capacity-blocked",
@@ -902,7 +902,7 @@ local function workerTick()
     for key, actor in pairs(actorByKey) do
         if not valid(actor) then
             if Config.ENABLE_STALE_BOX_DEBUG_LOGGING == true then
-                log("DEBUG purging invalid captured Feed Box actor: " .. tostring(key))
+                log("DEBUG purging invalid captured Medicine Rack actor: " .. tostring(key))
             end
             actorByKey[key] = nil
             concreteByActorKey[key] = nil
@@ -954,9 +954,9 @@ local function workerTick()
     finishPerformance(tickStarted, state, snapshotMs, planMs, submitMs, #boxes)
 end
 
-local feedBoxClassSet = {}
-for _, definition in ipairs(Defs.FEED_BOX_CLASSES) do
-    feedBoxClassSet[definition.class] = not definition.cooled or Config.INCLUDE_COOLED_FEED_BOX
+local medicineRackClassSet = {}
+for _, definition in ipairs(Defs.MEDICINE_RACK_CLASSES) do
+    medicineRackClassSet[definition.class] = true
 end
 
 safe("register concrete-model hook", function()
@@ -966,7 +966,7 @@ safe("register concrete-model hook", function()
             local model = unwrap(modelParam)
             if not (valid(actor) and valid(model)) then return end
             local className = actor:GetClass():GetFName():ToString()
-            if feedBoxClassSet[className] then
+            if medicineRackClassSet[className] then
                 local key = stableObjectKey(actor)
                 if actorByKey[key] ~= actor then
                     boxSnapshotByKey[key] = nil

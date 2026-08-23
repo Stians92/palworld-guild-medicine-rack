@@ -8,11 +8,11 @@ improvements are welcome.
 Search the existing issues before opening a new one. Use the bug-report form and
 include:
 
-- The Palworld and Guild Feed Box Sync versions
+- The Palworld and Guild Medicine Rack Sync versions
 - Whether the world is single-player, Steam co-op, or dedicated
 - Whether the mod is installed through Workshop or deployed for development
 - Clear reproduction steps
-- Relevant lines containing `[GuildFeedBox]` from `UE4SS.log`
+- Relevant lines containing `[GuildMedicineRack]` from `UE4SS.log`
 
 Do not upload an entire log or save file unless a maintainer asks for it. Remove
 personal paths, server addresses, player identifiers, and unrelated mod data.

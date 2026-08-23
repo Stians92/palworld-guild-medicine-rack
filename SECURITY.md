@@ -23,7 +23,7 @@ Private reports are appropriate for issues such as:
 
 Include the mod and Palworld versions, hosting setup, reproduction steps,
 expected and observed behavior, and the smallest relevant set of
-`[GuildFeedBox]` log lines. Do not attach saves, complete logs, or personal and
+`[GuildMedicineRack]` log lines. Do not attach saves, complete logs, or personal and
 server information unless requested.
 
 If private vulnerability reporting is temporarily unavailable, open a public

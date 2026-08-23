@@ -58,7 +58,7 @@ jobs:
       - name: Upload package artifact
         uses: actions/upload-artifact@v6
         with:
-          name: GuildFeedBox-package
+          name: GuildMedicineRack-package
           path: |
             dist/*.zip
             dist/*.sha256

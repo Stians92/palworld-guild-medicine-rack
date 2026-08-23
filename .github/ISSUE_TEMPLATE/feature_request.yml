@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a focused improvement to Guild Feed Box Sync
+description: Suggest a focused improvement to Guild Medicine Rack Sync
 title: "[Feature]: "
 labels:
   - enhancement
@@ -15,7 +15,7 @@ body:
     id: proposal
     attributes:
       label: Proposed behavior
-      description: Describe what the mod should do and how it should interact with vanilla Feed Boxes.
+      description: Describe what the mod should do and how it should interact with vanilla Medicine Racks.
     validations:
       required: true
   - type: textarea
@@ -28,5 +28,5 @@ body:
     attributes:
       label: Scope check
       options:
-        - label: This request keeps the existing vanilla Feed Box approach in mind.
+        - label: This request keeps the existing vanilla Medicine Rack approach in mind.
           required: true
