@@ -1,6 +1,6 @@
 -- All Palworld-facing names live here. Manifest/header evidence was checked
 -- against the locally installed 2026-08-05 Palworld build. Runtime behavior
--- remains alpha until the medicine rack transfer path is verified in game.
+-- was subsequently verified through live Medicine Rack transfers.
 
 local Defs = {}
 
@@ -36,7 +36,7 @@ Defs.GUILD_PROPERTIES = { "OwnerGroupId", "GroupId", "GuildId", "OwnerGuildId" }
 
 Defs.SLOT_ARRAY_PROPERTIES = { "ItemSlotArray", "Slots", "ItemSlots" }
 
--- VERIFIED enum values from Pal_enums.hpp. The alpha intentionally balances
+-- VERIFIED enum values from Pal_enums.hpp. The runtime intentionally balances
 -- only medicine categories even if an unexpected item exists in a rack.
 Defs.ALLOWED_ITEM_TYPE_B = { [60] = true, [61] = true }
 

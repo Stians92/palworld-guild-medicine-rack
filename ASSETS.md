@@ -1,9 +1,9 @@
 # Assets
 
-`mod/thumbnail.jpg` is temporarily inherited from Guild Feed Box Sync so the
-alpha packaging pipeline has a valid declared thumbnail. It must be replaced
-with medicine-rack-specific artwork before any Workshop release.
+`mod/thumbnail.png` was generated specifically for Guild Medicine Rack Sync
+using the supplied in-game cabinet reference and the established circular-arrow
+visual treatment from Guild Feed Box Sync. It is included in the Workshop
+package declared by `mod/Info.json`.
 
-The inherited `screenshots/steam` files are historical feedbox source assets and
-are not part of either generated alpha archive. They should not be used for this
-mod's public listing.
+Only real in-game Medicine Rack screenshots should be added under
+`screenshots/steam` for the public listing.

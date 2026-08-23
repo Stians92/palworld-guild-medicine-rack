@@ -1,11 +1,11 @@
 {
   "ModName": "Guild Medicine Rack Sync",
   "PackageName": "GuildMedicineRack",
-  "Version": "0.1.0-alpha.1",
+  "Version": "0.1.0-beta.1",
   "DebugMode": false,
   "MinRevision": 82182,
   "Author": "Stians92",
-  "Thumbnail": "thumbnail.jpg",
+  "Thumbnail": "thumbnail.png",
   "Dependencies": [
     "UE4SSExperimentalPW"
   ],

@@ -4,7 +4,7 @@ function Policy.containerAcceptsItem(filterReadValid, filterOff, itemTypeB, defs
     if not filterReadValid then return false end
     if not defs.ALLOWED_ITEM_TYPE_B[itemTypeB] then return false end
     -- Medicine-rack filter identifiers have not yet been observed live. An
-    -- empty deny-list is unambiguous; anything else fails closed for the alpha.
+    -- empty deny-list is unambiguous; anything else fails closed.
     return next(filterOff or {}) == nil
 end
 

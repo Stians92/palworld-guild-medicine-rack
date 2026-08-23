@@ -5,16 +5,19 @@ redistributes medicine between vanilla Medicine Racks owned by the same guild.
 It reuses the synchronization, readiness, ownership, and native container-move
 code proven by Guild Feed Box Sync while targeting `BP_BuildObject_PalMedicineBox_C`.
 
-## Alpha status
+## Beta status
 
-Version `0.1.0-alpha.1` is intended for controlled in-game testing. The actor
-asset and class, concrete-model shape, and `Medicine`/`Drug` item type values
-have been verified from the installed game manifest and generated headers. The
-complete Medicine Rack transfer path has not yet been validated live.
+Version `0.1.0-beta.1` has been validated in a single-player/listen-host world.
+The test covered two and three racks, empty destinations, live rack construction
+and removal, racks at separate bases, and three medicine grades (`Herbs`,
+`Medicines`, and `LuxuryMedicines`). Every submitted move observed in the log
+was verified from a destination inventory increase.
 
-The alpha deliberately fails closed:
+The beta deliberately fails closed:
 
 - only Palworld item `TypeB` values `Medicine` (60) and `Drug` (61) participate;
+  all three tested medical-supply grades report `Medicine` (60), while `Drug`
+  compatibility remains provisional;
 - racks without a valid base, guild, container, snapshot, or server authority
   do not participate;
 - a failed filter read or any unexpected non-empty filter deny-list prevents a
@@ -53,8 +56,8 @@ The runtime snapshots one rack every 500 ms, plans every five seconds, and
 submits at most one native transfer per pass. It is periodic redistribution,
 not a virtual shared inventory, so larger imbalances settle over time.
 
-Please retain the relevant `[GuildMedicineRack]` log lines when reporting an
-alpha result, including whether the inventories changed as expected.
+Please retain the relevant `[GuildMedicineRack]` log lines when reporting a
+test result, including whether the inventories changed as expected.
 
 ## Tests and packaging
 
@@ -67,7 +70,7 @@ lua .\tests\runtime_policy_spec.lua
 lua .\tests\runtime_behavior_spec.lua
 ```
 
-Build Workshop and manual alpha archives with:
+Build Workshop and manual beta archives with:
 
 ```powershell
 .\tools\package.ps1

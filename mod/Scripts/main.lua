@@ -1001,5 +1001,6 @@ end
 
 log(string.format(
     "loaded %s build. automatic transfers=%s snapshot interval=%dms planning interval=%dms.",
-    Config.ENABLE_STALE_BOX_DEBUG_LOGGING == true and "stale-box diagnostic" or "production",
+    Config.ENABLE_STALE_BOX_DEBUG_LOGGING == true and "stale-box diagnostic"
+        or (Config.RELEASE_CHANNEL or "production"),
     tostring(balanceLoopStarted), Config.SNAPSHOT_TICK_MS, Config.BALANCE_INTERVAL_MS))
