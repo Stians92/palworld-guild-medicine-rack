@@ -7,7 +7,7 @@ code proven by Guild Feed Box Sync while targeting `BP_BuildObject_PalMedicineBo
 
 ## Beta status
 
-Version `0.1.0-beta.1` has been validated in a single-player/listen-host world.
+Version `0.1.0-beta.2` has been validated in a single-player/listen-host world.
 The test covered two and three racks, empty destinations, live rack construction
 and removal, racks at separate bases, and three medicine grades (`Herbs`,
 `Medicines`, and `LuxuryMedicines`). Every submitted move observed in the log

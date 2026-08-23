@@ -49,7 +49,7 @@ Workshop and manual copies on the same host.
 
 [h2]Beta status[/h2]
 
-Version 0.1.0-beta.1 has been tested on a listen host with two and three racks,
+Version 0.1.0-beta.2 has been tested on a listen host with two and three racks,
 empty destinations, live construction/removal, all three medical-supply grades,
 and racks at separate bases. The inventory synchronization engine is shared
 with the released Guild Feed Box Sync mod.
@@ -68,7 +68,7 @@ with Pocketpair.
 
 ## Publication checklist
 
-- Upload `dist/GuildMedicineRack-0.1.0-beta.1-workshop/` with the official uploader.
+- Upload `dist/GuildMedicineRack-0.1.0-beta.2-workshop/` with the official uploader.
 - Set UE4SS Experimental as a required Workshop item.
 - Add real in-game screenshots showing the source imbalance and balanced racks.
 - Link the GitHub repository and issue tracker after publication.
