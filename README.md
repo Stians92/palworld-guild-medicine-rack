@@ -7,7 +7,9 @@ code proven by Guild Feed Box Sync while targeting `BP_BuildObject_PalMedicineBo
 
 ## Beta status
 
-Version `0.1.0-beta.2` has been validated in a single-player/listen-host world.
+Version `0.1.0-beta.3` fixes a crash on world load with UE4SS 4.0.0, which the
+UE4SS Workshop item updated to in December 2026. It is otherwise identical to
+`0.1.0-beta.2`, which has been validated in a single-player/listen-host world.
 The test covered two and three racks, empty destinations, live rack construction
 and removal, racks at separate bases, and three medicine grades (`Herbs`,
 `Medicines`, and `LuxuryMedicines`). Every submitted move observed in the log
@@ -27,7 +29,7 @@ The beta deliberately fails closed:
 
 ## Development install
 
-Install UE4SS Experimental for Palworld, then run:
+Install UE4SS for Palworld (Workshop item `3625223587`), then run:
 
 ```powershell
 .\tools\deploy.ps1

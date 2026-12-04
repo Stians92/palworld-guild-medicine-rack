@@ -39,7 +39,7 @@ removing a rack triggers a shorter readiness check.
 
 [h2]Installation[/h2]
 [list=1]
-[*]Subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3625223587]UE4SS Experimental (Palworld)[/url].
+[*]Subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3625223587]UE4SS[/url].
 [*]Subscribe to Guild Medicine Rack Sync.
 [*]Enable both items in Palworld's Mods menu and restart the game.
 [/list]
@@ -48,6 +48,8 @@ For co-op, install the mod on the player hosting the world. Do not install both
 Workshop and manual copies on the same host.
 
 [h2]Beta status[/h2]
+
+Version 0.1.0-beta.3 fixes a crash when loading a world with UE4SS 4.0.0.
 
 Version 0.1.0-beta.2 has been tested on a listen host with two and three racks,
 empty destinations, live construction/removal, all three medical-supply grades,
@@ -68,7 +70,7 @@ with Pocketpair.
 
 ## Publication checklist
 
-- Upload `dist/GuildMedicineRack-0.1.0-beta.2-workshop/` with the official uploader.
-- Set UE4SS Experimental as a required Workshop item.
+- Upload `dist/GuildMedicineRack-0.1.0-beta.3-workshop/` with the official uploader.
+- Set UE4SS (Workshop item `3625223587`) as a required Workshop item.
 - Add real in-game screenshots showing the source imbalance and balanced racks.
 - Link the GitHub repository and issue tracker after publication.
