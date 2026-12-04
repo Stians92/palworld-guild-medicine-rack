@@ -1,6 +1,6 @@
 local Config = {}
 
-Config.RELEASE_CHANNEL = "beta"
+Config.RELEASE_CHANNEL = "production"
 
 -- The executor still refuses to run unless a Medicine Rack actor reports server
 -- authority. Clients may keep the mod installed without submitting moves.

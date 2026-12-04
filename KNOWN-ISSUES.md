@@ -2,7 +2,7 @@
 
 ## Filter identifiers are unknown
 
-The beta accepts only an empty, successfully read filter deny-list. Any
+The mod accepts only an empty, successfully read filter deny-list. Any
 non-empty list fails closed until its medicine-rack semantics are observed.
 
 ## Drug item category is not yet verified

@@ -47,18 +47,19 @@ removing a rack triggers a shorter readiness check.
 For co-op, install the mod on the player hosting the world. Do not install both
 Workshop and manual copies on the same host.
 
-[h2]Beta status[/h2]
+[h2]Status[/h2]
 
-Version 0.1.0-beta.3 fixes a crash when loading a world with UE4SS 4.0.0.
+Version 0.1.0 is the first stable release. It fixes a crash when loading a
+world with UE4SS 4.0.0.
 
-Version 0.1.0-beta.2 has been tested on a listen host with two and three racks,
+The mod has been tested on a listen host with two and three racks,
 empty destinations, live construction/removal, all three medical-supply grades,
 and racks at separate bases. The inventory synchronization engine is shared
 with the released Guild Feed Box Sync mod.
 
 An unmodded co-op guest and a dedicated server have not yet been separately
 validated for this target. Please include relevant [GuildMedicineRack] lines
-from UE4SS.log when reporting a beta issue.
+from UE4SS.log when reporting an issue.
 
 [h2]Compatibility[/h2]
 
@@ -70,7 +71,7 @@ with Pocketpair.
 
 ## Publication checklist
 
-- Upload `dist/GuildMedicineRack-0.1.0-beta.3-workshop/` with the official uploader.
+- Upload `dist/GuildMedicineRack-0.1.0-workshop/` with the official uploader.
 - Set UE4SS (Workshop item `3625223587`) as a required Workshop item.
 - Add real in-game screenshots showing the source imbalance and balanced racks.
 - Link the GitHub repository and issue tracker after publication.

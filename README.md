@@ -5,17 +5,19 @@ redistributes medicine between vanilla Medicine Racks owned by the same guild.
 It reuses the synchronization, readiness, ownership, and native container-move
 code proven by Guild Feed Box Sync while targeting `BP_BuildObject_PalMedicineBox_C`.
 
-## Beta status
+## Status
 
-Version `0.1.0-beta.3` fixes a crash on world load with UE4SS 4.0.0, which the
-UE4SS Workshop item updated to in December 2026. It is otherwise identical to
-`0.1.0-beta.2`, which has been validated in a single-player/listen-host world.
+Version `0.1.0` is the first stable release, after the beta had been in use on
+the Workshop for several months. It fixes a crash on world load with UE4SS
+4.0.0, which the UE4SS Workshop item updated to in December 2026, and is
+otherwise identical to `0.1.0-beta.2`. That version was validated in a
+single-player/listen-host world.
 The test covered two and three racks, empty destinations, live rack construction
 and removal, racks at separate bases, and three medicine grades (`Herbs`,
 `Medicines`, and `LuxuryMedicines`). Every submitted move observed in the log
 was verified from a destination inventory increase.
 
-The beta deliberately fails closed:
+The mod deliberately fails closed:
 
 - only Palworld item `TypeB` values `Medicine` (60) and `Drug` (61) participate;
   all three tested medical-supply grades report `Medicine` (60), while `Drug`
@@ -72,7 +74,7 @@ lua .\tests\runtime_policy_spec.lua
 lua .\tests\runtime_behavior_spec.lua
 ```
 
-Build Workshop and manual beta archives with:
+Build Workshop and manual archives with:
 
 ```powershell
 .\tools\package.ps1
